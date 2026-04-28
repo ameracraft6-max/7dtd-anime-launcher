@@ -1,0 +1,21 @@
+# Node / frontend
+node_modules/
+dist/
+
+# Tauri / Rust
+src-tauri/target/
+
+# Logs and temp
+*.log
+*.tmp
+*.cache
+
+# IDE/OS
+.vs/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Build outputs in root (generated)
+Launcher.exe
