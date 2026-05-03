@@ -1,0 +1,32 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#080714"/>
+      <stop offset="55%" stop-color="#110b26"/>
+      <stop offset="100%" stop-color="#05060c"/>
+    </linearGradient>
+    <linearGradient id="neon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00D1FF" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FF2D95" stop-opacity="0.85"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <g opacity="0.2">
+    <path d="M0 810L300 650L600 760L930 560L1220 700L1600 520L1920 620V1080H0V810Z" fill="#0A0D24"/>
+    <path d="M0 860L260 730L580 820L890 650L1260 820L1560 670L1920 760V1080H0V860Z" fill="#080A1A"/>
+  </g>
+  <g opacity="0.55" filter="url(#glow)">
+    <line x1="120" y1="220" x2="760" y2="220" stroke="url(#neon)" stroke-width="3"/>
+    <line x1="980" y1="300" x2="1720" y2="300" stroke="url(#neon)" stroke-width="3"/>
+    <line x1="260" y1="930" x2="980" y2="930" stroke="url(#neon)" stroke-width="3"/>
+  </g>
+  <g opacity="0.12">
+    <rect x="140" y="310" width="420" height="250" stroke="#00D1FF"/>
+    <rect x="780" y="360" width="300" height="200" stroke="#FF2D95"/>
+    <rect x="1290" y="410" width="420" height="220" stroke="#00D1FF"/>
+  </g>
+</svg>

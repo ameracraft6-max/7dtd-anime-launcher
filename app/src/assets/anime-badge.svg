@@ -1,0 +1,6 @@
+<svg width="220" height="80" viewBox="0 0 220 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="2" y="2" width="216" height="76" rx="14" fill="#0D1228" stroke="#FF3F9F" stroke-width="3"/>
+  <path d="M16 40H68" stroke="#00D7FF" stroke-width="4"/>
+  <circle cx="92" cy="40" r="7" fill="#00D7FF"/>
+  <text x="108" y="47" fill="#F6F8FF" font-family="Orbitron, sans-serif" font-size="18">ANIME MODE</text>
+</svg>

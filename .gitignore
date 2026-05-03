@@ -1,9 +1,9 @@
-# Node / frontend
-node_modules/
-dist/
+# Node / frontend (inside app)
+app/node_modules/
+app/dist/
 
-# Tauri / Rust
-src-tauri/target/
+# Tauri / Rust (inside app)
+app/src-tauri/target/
 
 # Logs and temp
 *.log
@@ -17,5 +17,11 @@ src-tauri/target/
 Thumbs.db
 desktop.ini
 
-# Build outputs in root (generated)
+# Build output visible in root
 Launcher.exe
+
+# Generated modpack release artifacts
+release-modpack/
+
+# Local mod backups
+mod-backups/

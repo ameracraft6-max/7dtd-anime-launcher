@@ -8,5 +8,6 @@ where cl || exit /b 1
 where cargo || exit /b 1
 where npm || exit /b 1
 
+cd /d "%~dp0..\app"
 npm run build:exe
 if errorlevel 1 exit /b 1

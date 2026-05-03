@@ -1,32 +1,91 @@
-# 7DTD Anime Launcher
+﻿# 7DTD Anime Launcher
 
-Интуитивный лаунчер для `7 Days to Die` с аниме-стилистикой и установкой модпака из `GitHub Releases`.
+Cyber Tokyo anime-лаунчер для `7 Days to Die` с синхронизацией модпака из `GitHub Releases`.
+Интерфейс оформлен как Anime Poster Dashboard: локальный poster-фон, HUD-панели, мониторинг сервера и live-log.
 
-## Быстрый старт
+## Быстрый запуск
 
 1. Собрать: двойной клик `build-release.bat`
-2. Запустить: двойной клик `Launcher.exe` (в корне)
-3. Если `Launcher.exe` ещё нет: `run-launcher.bat`
+2. Запустить: двойной клик `Launcher.exe`
+3. Fallback запуск: `run-launcher.bat`
 
-## Навигация по проекту
+## Карта папок
 
-- `Launcher.exe` — главный видимый запуск (появляется после сборки)
-- `src/` — frontend (React + TS)
-- `src-tauri/` — backend/desktop (Tauri + Rust)
+- `Launcher.exe` — главный видимый запуск в корне
+- `app/` — весь рабочий код приложения (frontend + tauri backend)
+- `app/src/assets/poster-survivor-bg.png` — локальный bitmap-фон dashboard
 - `scripts/` — скрипты сборки и автоматизации
 - `_legacy/` — архив старых CMake/phase0 файлов
+- `.github/` — release-шаблоны и чеклисты публикации
 
-## Сборка релизов
+## Дефолтный modpack
 
-Используется рабочий toolchain: `D:\BULDER\Common7\Tools\VsDevCmd.bat`.
+Из коробки в лаунчере уже преднастроено:
+- `repo`: `ameracraft6-max/7dtd-anime-launcher`
+- `channel`: `latest`
 
-Сборка создаёт:
+## Подготовка modpack release
 
-- `Launcher.exe` в корне
-- NSIS setup: `src-tauri/target/release/bundle/nsis/*.exe`
-- MSI: `src-tauri/target/release/bundle/msi/*.msi`
+1. Убедиться, что эталонные моды лежат в `E:\SteamLibrary\steamapps\common\7 Days To Die\Mods`
+2. Запустить `prepare-modpack-release.bat`
+3. Загрузить в GitHub Release файлы из `release-modpack/`:
+   - `modpack-001.zip`, `modpack-002.zip`, ... если архив разбит на части
+   - `manifest.json`
 
-## Публикация релиза
+Лаунчер скачивает эти файлы из GitHub Release, сверяет SHA-256/размер каждого файла и приводит папку игры `Mods` к manifest.
 
-См. чеклист: `.github/ISSUE_TEMPLATE/release-checklist.md`.
-Шаблон заметок релиза: `.github/release-template.md`.
+## Проверка и запуск
+
+- `Проверить` валидирует путь игры, manifest release и установленную папку `Mods`.
+- `Установить / Обновить моды` скачивает release archive, синхронизирует `Mods` и повторно проверяет результат.
+- `Играть` активна только после успешной проверки модов и запускает игру через Steam (`steam://run/251570`) с fallback на `7DaysToDie.exe`.
+
+## GitHub кнопка
+
+В верхней панели есть встроенная кнопка `GitHub`, которая открывает репозиторий проекта.
+
+## Мониторинг сервера
+
+В лаунчере встроен мониторинг сервера `5.39.17.52:26891`:
+- Online/Offline
+- Ping
+- Players (online/max)
+- Автообновление каждые 15 секунд + ручная кнопка обновления
+
+## Сборка
+
+Сборка запускается через `D:\BULDER\Common7\Tools\VsDevCmd.bat`.
+
+Результаты:
+- `Launcher.exe` (корень)
+- `app/src-tauri/target/release/bundle/nsis/*.exe`
+- `app/src-tauri/target/release/bundle/msi/*.msi`
+
+## Installer
+
+One-click installer собирается вместе с релизной сборкой Tauri:
+
+- `app/src-tauri/target/release/bundle/nsis/7DTD Anime Launcher_*_x64-setup.exe`
+- `app/src-tauri/target/release/bundle/msi/7DTD Anime Launcher_*_x64_en-US.msi`
+
+Installer ставит лаунчер и WebView2 runtime через bootstrapper, если он отсутствует. Модпак внутрь installer не вшивается: лаунчер скачивает актуальные моды из GitHub Release.
+
+## Деплой модов на сервер по SSH/SFTP
+
+Скрипт `scripts/deploy-server-mods.ps1` упаковывает локальную папку `Mods`, делает backup серверной папки и заменяет её через `scp/ssh`.
+
+Минимальные переменные окружения:
+
+```powershell
+$env:SEVEN_SERVER_HOST = "server.example.com"
+$env:SEVEN_SERVER_USER = "steam"
+$env:SEVEN_SERVER_MODS_PATH = "/path/to/7DaysToDie/Mods"
+$env:SEVEN_SERVER_SSH_KEY = "C:\Users\you\.ssh\id_rsa"
+$env:SEVEN_SERVER_RESTART_CMD = "systemctl --user restart 7dtd"
+```
+
+Запуск:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\deploy-server-mods.ps1 -NoPause
+```

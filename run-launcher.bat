@@ -6,7 +6,7 @@ if exist ".\Launcher.exe" (
   exit /b 0
 )
 
-set EXE_FALLBACK=src-tauri\target\release\seven_anime_launcher.exe
+set EXE_FALLBACK=app\src-tauri\target\release\seven_anime_launcher.exe
 if exist "%EXE_FALLBACK%" (
   start "" "%EXE_FALLBACK%"
   exit /b 0

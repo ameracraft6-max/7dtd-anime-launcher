@@ -4,12 +4,15 @@ param(
 
 $ErrorActionPreference = "Stop"
 $root = "e:\LAUCHER7DAY"
+$appDir = Join-Path $root "app"
 $env:Path += ";C:\Program Files\nodejs;C:\Users\amera\.cargo\bin"
-$launcherBuiltExe = Join-Path $root "src-tauri\target\release\seven_anime_launcher.exe"
+$launcherBuiltExe = Join-Path $appDir "src-tauri\target\release\seven_anime_launcher.exe"
 $launcherRootExe = Join-Path $root "Launcher.exe"
 
 Write-Host "[1/4] Installing dependencies..." -ForegroundColor Cyan
+Push-Location $appDir
 npm.cmd install
+Pop-Location
 
 Write-Host "[2/4] Building with D:\BULDER toolchain..." -ForegroundColor Cyan
 cmd /c ".\scripts\build-with-d-tools.bat"
@@ -30,8 +33,8 @@ Write-Host "[4/4] Done." -ForegroundColor Green
 Write-Host "Visible launcher:" -ForegroundColor Green
 Write-Host "- $launcherRootExe"
 Write-Host "Installers:" -ForegroundColor Green
-Write-Host "- src-tauri/target/release/bundle/nsis/*.exe"
-Write-Host "- src-tauri/target/release/bundle/msi/*.msi"
+Write-Host "- app/src-tauri/target/release/bundle/nsis/*.exe"
+Write-Host "- app/src-tauri/target/release/bundle/msi/*.msi"
 
 if (-not $NoPause) {
   Write-Host "Press Enter to close..." -ForegroundColor DarkGray
